@@ -104,7 +104,7 @@
   const KEY = 'ardent-bag';
   let bag = [];
   try { bag = JSON.parse(localStorage.getItem(KEY)) || []; } catch { bag = []; }
-  const save = () => localStorage.setItem(KEY, JSON.stringify(bag));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {} };
   const find = (id) => products.find((p) => p.id === id);
 
   function addToBag(id, n = 1) {
@@ -198,7 +198,7 @@
   /* ---------- Boot ---------- */
   $('#year').textContent = new Date().getFullYear();
   renderDeadline();
-  fetch('/data/products.json')
+  fetch('data/products.json')
     .then((r) => r.json())
     .then((data) => { products = data; renderGrid(); renderBag(); })
     .catch(() => { grid.innerHTML = '<li class="bag-empty">Gifts could not load. Refresh the page to try again.</li>'; });

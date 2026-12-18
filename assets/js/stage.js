@@ -307,7 +307,7 @@
     new IntersectionObserver(([en]) => header.classList.toggle('on-stage', en.intersectionRatio > 0.15), { threshold: [0, 0.15, 1] }).observe(stage);
   }
 
-  Promise.all([fetch('/data/featured.json').then((r) => r.json()), fetch('/data/products.json').then((r) => r.json())])
+  Promise.all([fetch('data/featured.json').then((r) => r.json()), fetch('data/products.json').then((r) => r.json())])
     .then(([f, p]) => {
       slides = f; products = p;
       buildThumbs();
